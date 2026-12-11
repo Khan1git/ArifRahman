@@ -1,10 +1,12 @@
 import type { MetadataRoute } from "next"
 import { blogPosts } from "@/lib/blogData"
+import { projects } from "@/lib/projects"
 import { site } from "@/lib/site-data"
 
 const routes = [
   { path: "/", priority: 1, changeFrequency: "monthly" as const },
   { path: "/work", priority: 0.9, changeFrequency: "monthly" as const },
+  { path: "/projects", priority: 0.9, changeFrequency: "monthly" as const },
   { path: "/services", priority: 0.9, changeFrequency: "monthly" as const },
   { path: "/how-i-work", priority: 0.8, changeFrequency: "monthly" as const },
   { path: "/about", priority: 0.8, changeFrequency: "monthly" as const },
@@ -25,6 +27,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: route.priority,
   }))
 
+  const projectPages = projects.map((project) => ({
+    url: `${site.url}/projects/${project.slug}`,
+    lastModified,
+    changeFrequency: "monthly" as const,
+    priority: 0.75,
+  }))
+
   const posts = blogPosts.map((post) => ({
     url: `${site.url}/blog/${post.slug}`,
     lastModified: new Date(post.date),
@@ -32,5 +41,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.7,
   }))
 
-  return [...pages, ...posts]
+  return [...pages, ...projectPages, ...posts]
 }
