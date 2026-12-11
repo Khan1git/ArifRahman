@@ -8,6 +8,7 @@ import { StatFigure } from "@/components/stat-figure"
 import { Ticker } from "@/components/ticker"
 import { Button } from "@/components/ui/button"
 import { blogPosts, formatBlogDate } from "@/lib/blogData"
+import { featuredProjects } from "@/lib/projects"
 import { caseStudies, homeStats, servicesDetailed } from "@/lib/site-data"
 import { cn } from "@/lib/utils"
 
@@ -100,6 +101,61 @@ export default function HomePage() {
                 <p className="mt-1.5 max-w-xs text-sm leading-relaxed text-muted-foreground">
                   {stat.detail}
                 </p>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Selected product builds */}
+      <section className="border-t border-border/60">
+        <div className="mx-auto grid w-full max-w-6xl gap-10 px-6 py-16 sm:py-20 lg:grid-cols-[200px_minmax(0,1fr)] lg:gap-14 lg:px-8 lg:py-24">
+          <div className="lg:sticky lg:top-28 lg:self-start">
+            <p className="font-mono text-[11px] font-medium uppercase tracking-[0.22em] text-primary">
+              Projects
+            </p>
+            <h2 className="mt-3 text-lg font-semibold leading-snug tracking-tight sm:text-xl">
+              Selected builds.
+            </h2>
+            <Link
+              href="/projects"
+              className="group/link mt-6 inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.18em] text-muted-foreground transition-colors hover:text-primary"
+            >
+              All projects
+              <ArrowUpRight
+                className="size-3.5 transition-transform group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5"
+                aria-hidden="true"
+              />
+            </Link>
+          </div>
+
+          <div className="grid gap-6 sm:grid-cols-2">
+            {featuredProjects.slice(0, 4).map((project, index) => (
+              <Reveal key={project.slug} delay={index * 0.05}>
+                <Link
+                  href={`/projects/${project.slug}`}
+                  className="group block overflow-hidden rounded-2xl border border-border bg-card transition-colors hover:border-primary/40"
+                >
+                  <div className="aspect-[16/10] bg-secondary/40">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={project.image}
+                      alt=""
+                      className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.02]"
+                    />
+                  </div>
+                  <div className="p-4 sm:p-5">
+                    <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
+                      {project.index} · {project.category}
+                    </p>
+                    <h3 className="mt-2 text-base font-semibold tracking-tight group-hover:text-primary sm:text-lg">
+                      {project.client}
+                    </h3>
+                    <p className="mt-1.5 line-clamp-2 text-sm text-muted-foreground">
+                      {project.summary}
+                    </p>
+                  </div>
+                </Link>
               </Reveal>
             ))}
           </div>
