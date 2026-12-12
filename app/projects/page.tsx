@@ -9,7 +9,7 @@ import { pageMetadata } from "@/lib/page-metadata"
 export const metadata = pageMetadata({
   title: "Projects",
   description:
-    "Shipped product work — Belti-Ai with Claude tool-calling, FloCafe POS, Spain citizenship study, MenuMate, and local news platforms — with UI galleries and AI flow demos.",
+    "Shipped product work — Belti-Ai with Claude tool-calling, ZamaCafe POS, Spain citizenship study, MenuMate, and local news platforms — with UI galleries and AI flow demos.",
   path: "/projects",
 })
 

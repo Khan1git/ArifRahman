@@ -64,14 +64,14 @@ export const projects: Project[] = [
     url: "https://github.com/Khan1git/Belti-Ai",
   },
   {
-    slug: "flo-cafe",
+    slug: "zama-cafe",
     index: "02",
-    title: "FloCafe: offline-first restaurant POS",
-    client: "FloCafe",
+    title: "ZamaCafe: offline-first restaurant POS",
+    client: "ZamaCafe",
     year: "2026",
     category: "Desktop",
-    image: "/projects/flo-cafe/cover.svg",
-    gallery: ["/projects/flo-cafe/cover.svg", "/projects/flo-cafe/kds.svg"],
+    image: "/projects/zama-cafe/cover.svg",
+    gallery: ["/projects/zama-cafe/cover.svg", "/projects/zama-cafe/kds.svg"],
     summary:
       "Offline restaurant POS with kitchen display, SQLite, thermal printing, and backup/restore.",
     challenge:
